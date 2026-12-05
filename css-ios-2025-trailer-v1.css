@@ -2617,7 +2617,8 @@ s .bmpui-ui-clickoverlay,
  * Trailer player overrides (MovieDetails inline trailer)
  * - Inline (not fullscreen): only a thin, full-width, non-interactive
  *   progress bar at the very bottom of the player, no position circle.
- * - Fullscreen: title + normal seekbar, everything else hidden.
+ * - Fullscreen: title + normal seekbar with current time / duration,
+ *   everything else hidden.
  * - AirPlay and Cast are always hidden.
  * Fullscreen is detected with the `bmpui-fullscreen` class the Bitmovin UI
  * adds to `.bmpui-ui-uicontainer` when the PlayerView enters fullscreen.
@@ -2628,8 +2629,6 @@ s .bmpui-ui-clickoverlay,
 .bmpui-ui-uicontainer .bmpui-ui-casttogglebutton,
 .bmpui-ui-uicontainer .bmpui-ui-cast-status-overlay,
 .bmpui-ui-uicontainer .bmpui-ui-playbacktogglebutton,
-.bmpui-ui-uicontainer .bmpui-ui-hugeplaybacktogglebutton,
-.bmpui-ui-uicontainer .bmpui-ui-playbacktoggle-overlay,
 .bmpui-ui-uicontainer .bmpui-ui-fullscreentogglebutton,
 .bmpui-ui-uicontainer .bmpui-ui-piptogglebutton,
 .bmpui-ui-uicontainer .bmpui-ui-vrtogglebutton,
@@ -2644,24 +2643,27 @@ s .bmpui-ui-clickoverlay,
 .bmpui-ui-uicontainer .bmpui-ui-hugereplaybutton,
 .bmpui-ui-uicontainer .bmpui-ui-closebutton,
 .bmpui-ui-uicontainer .bmpui-ui-watermark,
-.bmpui-ui-uicontainer .bmpui-ui-playbacktimelabel,
 .bmpui-ui-uicontainer .bmpui-ui-recommendation-overlay,
 .bmpui-ui-uicontainer .bmpui-ui-titlebar .bmpui-label-metadata-description {
   display: none !important;
 }
+
+/* Keep the (invisible) huge playback toggle: it is the full-screen touch target
+   whose touchend makes the Bitmovin UI show its controls. Its icon is already
+   hidden by the base CSS (.bmpui-ui-hugeplaybacktogglebutton .bmpui-image). */
 
 /* Seekbar fills the control bar row once the time labels are hidden */
 .bmpui-ui-uicontainer .bmpui-ui-controlbar .bmpui-ui-seekbar {
   -webkit-box-flex: 1;
   -ms-flex: 1 1 auto;
   flex: 1 1 auto;
-  width: 100% !important;
 }
 
 /* ---------- Inline (not fullscreen) ---------- */
 
-/* No title */
-.bmpui-ui-uicontainer:not(.bmpui-fullscreen) .bmpui-ui-titlebar {
+/* No title, no current time / duration */
+.bmpui-ui-uicontainer:not(.bmpui-fullscreen) .bmpui-ui-titlebar,
+.bmpui-ui-uicontainer:not(.bmpui-fullscreen) .bmpui-ui-playbacktimelabel {
   display: none !important;
 }
 
