@@ -2739,29 +2739,3 @@ s .bmpui-ui-clickoverlay,
 .bmpui-ui-uicontainer:not(.bmpui-fullscreen) .bmpui-ui-seekbar-label {
   display: none !important;
 }
-
-/* Fullscreen seekbar: slightly rounded ends (track, buffer, hover and progress) */
-.bmpui-ui-uicontainer.bmpui-fullscreen .bmpui-ui-seekbar .bmpui-seekbar .bmpui-seekbar-backdrop,
-.bmpui-ui-uicontainer.bmpui-fullscreen .bmpui-ui-seekbar .bmpui-seekbar .bmpui-seekbar-bufferlevel,
-.bmpui-ui-uicontainer.bmpui-fullscreen .bmpui-ui-seekbar .bmpui-seekbar .bmpui-seekbar-seekposition,
-.bmpui-ui-uicontainer.bmpui-fullscreen .bmpui-ui-seekbar .bmpui-seekbar .bmpui-seekbar-playbackposition {
-  border-radius: 0.15625em !important;
-}
-
-/* Fullscreen seekbar: round end of the blue progress. The progress bar is
-   drawn full width and shrunk with scaleX, which squeezes its own
-   border-radius. The playhead marker is only moved (not scaled) and always
-   sits at the end of the progress, so it carries a round cap the height of
-   the bar, centred on the progress end. */
-.bmpui-ui-uicontainer.bmpui-fullscreen .bmpui-ui-seekbar .bmpui-seekbar .bmpui-seekbar-playbackposition-marker::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0.3125em;
-  height: 0.3125em;
-  margin-top: -0.15625em;
-  margin-left: -0.15625em;
-  border-radius: 50%;
-  background-color: #0096ff;
-}
