@@ -2626,7 +2626,7 @@ s .bmpui-ui-clickoverlay,
    of a margin, so the title bar layout (and the centered title) don't change */
 .bmpui-ui-uicontainer .bmpui-ui-titlebar .bmpui-ui-airplaytogglebutton {
   position: relative !important;
-  left: -48px !important;
+  left: -120px !important; /* TEST: far from the cast button */
 }
 
 /* v4: center the title on the full width of the title bar, not just the
