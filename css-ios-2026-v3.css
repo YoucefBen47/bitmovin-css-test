@@ -2620,3 +2620,9 @@ s .bmpui-ui-clickoverlay,
 .bmpui-ui-uicontainer .bmpui-ui-titlebar {
   padding-top: 0.5em !important;
 }
+
+/* v3: keep AirPlay to the left of the app's own cast button (drawn over the
+   top right corner of the player) */
+.bmpui-ui-uicontainer .bmpui-ui-titlebar .bmpui-ui-airplaytogglebutton {
+  margin-right: 48px !important;
+}
