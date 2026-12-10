@@ -2849,3 +2849,8 @@ body {
 .bmpui-ui-uicontainer:not(.bmpui-fullscreen) .bmpui-ui-seekbar-label {
   display: none !important;
 }
+
+/* Trailer: no seekbar preview (thumbnail + time) in fullscreen either */
+.bmpui-ui-uicontainer.bmpui-fullscreen .bmpui-ui-seekbar-label {
+  display: none !important;
+}
