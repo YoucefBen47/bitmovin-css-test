@@ -2739,3 +2739,8 @@ s .bmpui-ui-clickoverlay,
 .bmpui-ui-uicontainer:not(.bmpui-fullscreen) .bmpui-ui-seekbar-label {
   display: none !important;
 }
+
+/* iOS only: fullscreen seekbar a little lower (base iOS CSS uses bottom: 15px) */
+.bmpui-ui-uicontainer.bmpui-fullscreen .bmpui-ui-controlbar {
+  bottom: 5px !important;
+}
