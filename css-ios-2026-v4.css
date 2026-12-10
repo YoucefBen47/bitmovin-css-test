@@ -2628,3 +2628,20 @@ s .bmpui-ui-clickoverlay,
   position: relative !important;
   left: -48px !important;
 }
+
+/* v4: center the title on the full width of the title bar, not just the
+   space left of the buttons in the same row. The buttons stay on the right */
+.bmpui-ui-skin-smallscreen .bmpui-ui-titlebar > .bmpui-container-wrapper {
+  position: relative !important;
+  justify-content: flex-end !important;
+}
+.bmpui-ui-skin-smallscreen
+  .bmpui-ui-titlebar
+  > .bmpui-container-wrapper
+  .bmpui-label-metadata-title {
+  position: absolute !important;
+  top: 0.5em !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: auto !important;
+}
