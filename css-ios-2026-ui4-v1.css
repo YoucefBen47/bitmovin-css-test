@@ -1,0 +1,86 @@
+/****************************************************************************
+ * Fliika overrides for Bitmovin Player UI v4 (bitmovin-player-ui 4.25.0)
+ * Main player + offline + shorts, iOS.
+ *
+ * css-ios-2026-ui4-v1.min.css = Bitmovin's stock bitmovinplayer-ui.min.css
+ * 4.25.0 followed by this file. Same as css-android-2026-ui4-v1 plus the iOS fixes from
+ * css-ios-2026-v4 (UI v3): title bar top padding, AirPlay kept and shifted.
+ ****************************************************************************/
+
+html,
+body {
+  touch-action: none;
+}
+
+/* The app draws its own play / seek / settings / cast buttons over the
+   player: keep only the times and the seekbar (and the title's shade) */
+.bmpui-ui-uicontainer .bmpui-controlbar-bottom,
+.bmpui-ui-uicontainer .bmpui-ui-quickseekbutton,
+.bmpui-ui-uicontainer .bmpui-ui-playbacktogglebutton,
+.bmpui-ui-uicontainer .bmpui-ui-smallcenteredplaybacktogglebutton,
+.bmpui-ui-uicontainer .bmpui-ui-volumetogglebutton,
+.bmpui-ui-uicontainer .bmpui-ui-volumeslider,
+.bmpui-ui-uicontainer .bmpui-ui-settingstogglebutton,
+.bmpui-ui-uicontainer .bmpui-ui-casttogglebutton,
+.bmpui-ui-uicontainer .bmpui-ui-vrtogglebutton,
+.bmpui-ui-uicontainer .bmpui-ui-cast-status-overlay,
+.bmpui-ui-buffering-overlay,
+.bmpui-ui-recommendation-overlay,
+.bmpui-ui-subtitle-overlay,
+.bmpui-ui-subtitle-label {
+  display: none !important;
+}
+
+/* No big play icon in the middle (the app shows its own) */
+.bmpui-ui-hugeplaybacktogglebutton .bmpui-image {
+  display: none;
+}
+
+/* Seekbar progress and handle in the app's blue */
+.bmpui-ui-seekbar .bmpui-seekbar .bmpui-seekbar-playbackposition {
+  background-color: #0096ff !important;
+}
+.bmpui-ui-seekbar .bmpui-seekbar .bmpui-seekbar-playbackposition-marker {
+  background-color: #0096ff !important;
+  border-color: #0096ff !important;
+}
+
+/* The app draws the title next to its back arrow: hide the player's title
+   text but keep its dark shade at the top, tall enough to sit behind the
+   arrow and the title */
+.bmpui-ui-titlebar .bmpui-label-metadata-title {
+  display: none !important;
+}
+.bmpui-ui-uicontainer .bmpui-ui-titlebar {
+  min-height: 110px;
+}
+
+/* UI v4 darkens the video by 50% while the controls show; the app already
+   dims behind its own buttons, so keep the video as it is */
+.bmpui-ui-uicontainer.bmpui-controls-shown .bmpui-ui-touch-control-overlay {
+  background-color: transparent !important;
+}
+
+/* Seekbar raised 45px, above the app's bottom icons (mute / audio /
+   subtitles / quality: their tops are about 43px up). Done with padding so
+   the bar's dark shade still reaches the bottom edge, behind the icons.
+   (0.5em is the player page's own bottom padding.) */
+.bmpui-ui-uicontainer .bmpui-ui-controlbar {
+  padding-bottom: calc(max(0.5em, env(safe-area-inset-bottom)) + 45px) !important;
+  z-index: 10000 !important;
+}
+
+/* iOS: since the app moved to the UIScene lifecycle, the Bitmovin iOS SDK
+   (player-ui.html) pads the title bar with env(safe-area-inset-top), which
+   pushes the AirPlay button down. Keep the old top padding; the side /
+   bottom safe-area padding stays. */
+.bmpui-ui-uicontainer .bmpui-ui-titlebar {
+  padding-top: 0.5em !important;
+}
+
+/* iOS: Bitmovin's AirPlay button stays (top right, in the title bar), moved
+   left of the app's own cast button, which is drawn over that corner */
+.bmpui-ui-uicontainer .bmpui-ui-titlebar .bmpui-ui-airplaytogglebutton {
+  position: relative !important;
+  left: -48px !important;
+}

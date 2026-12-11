@@ -1,0 +1,158 @@
+/****************************************************************************
+ * Fliika overrides for Bitmovin Player UI v4 (bitmovin-player-ui 4.25.0)
+ * Trailer player (movie / series details pages), Android.
+ *
+ * css-android-2026-trailer-ui4-v1.min.css = Bitmovin's stock
+ * bitmovinplayer-ui.min.css 4.25.0 followed by this file.
+ * Ported from css-android-2026-trailer-v2 (UI v3).
+ *
+ * Inline (on the page): only a thin progress line at the bottom, no taps.
+ * Fullscreen: title + times + seekbar; the app draws the other buttons.
+ ****************************************************************************/
+
+html,
+body {
+  touch-action: none;
+}
+
+/* Never shown: the app draws its own buttons */
+.bmpui-ui-uicontainer .bmpui-controlbar-bottom,
+.bmpui-ui-uicontainer .bmpui-ui-quickseekbutton,
+.bmpui-ui-uicontainer .bmpui-ui-airplaytogglebutton,
+.bmpui-ui-uicontainer .bmpui-ui-audiotracksettingstogglebutton,
+.bmpui-ui-uicontainer .bmpui-ui-cast-status-overlay,
+.bmpui-ui-uicontainer .bmpui-ui-casttogglebutton,
+.bmpui-ui-uicontainer .bmpui-ui-closebutton,
+.bmpui-ui-uicontainer .bmpui-ui-fullscreentogglebutton,
+.bmpui-ui-uicontainer .bmpui-ui-hugereplaybutton,
+.bmpui-ui-uicontainer .bmpui-ui-piptogglebutton,
+.bmpui-ui-uicontainer .bmpui-ui-playbacktogglebutton,
+.bmpui-ui-uicontainer .bmpui-ui-smallcenteredplaybacktogglebutton,
+.bmpui-ui-uicontainer .bmpui-ui-recommendation-overlay,
+.bmpui-ui-uicontainer .bmpui-ui-replaybutton,
+.bmpui-ui-uicontainer .bmpui-ui-settings-panel,
+.bmpui-ui-uicontainer .bmpui-ui-settingstogglebutton,
+.bmpui-ui-uicontainer .bmpui-ui-subtitlesettingstogglebutton,
+.bmpui-ui-uicontainer .bmpui-ui-titlebar .bmpui-label-metadata-description,
+.bmpui-ui-uicontainer .bmpui-ui-volumecontrolbutton,
+.bmpui-ui-uicontainer .bmpui-ui-volumeslider,
+.bmpui-ui-uicontainer .bmpui-ui-volumetogglebutton,
+.bmpui-ui-uicontainer .bmpui-ui-vrtogglebutton,
+.bmpui-ui-uicontainer .bmpui-ui-watermark,
+.bmpui-ui-buffering-overlay,
+.bmpui-ui-subtitle-overlay,
+.bmpui-ui-subtitle-label {
+  display: none !important;
+}
+
+/* No big play icon in the middle */
+.bmpui-ui-hugeplaybacktogglebutton .bmpui-image {
+  display: none;
+}
+
+/* Seekbar progress and handle in the app's blue, buffer a light grey */
+.bmpui-ui-seekbar .bmpui-seekbar .bmpui-seekbar-playbackposition {
+  background-color: #0096ff !important;
+}
+.bmpui-ui-seekbar .bmpui-seekbar .bmpui-seekbar-playbackposition-marker {
+  background-color: #0096ff !important;
+  border-color: #0096ff !important;
+}
+.bmpui-ui-seekbar .bmpui-seekbar .bmpui-seekbar-bufferlevel {
+  background-color: hsla(0, 0%, 100%, 0.45) !important;
+}
+
+/* The app draws the title (top left, on its exit button's line): hide the
+   player's title text but keep its dark shade at the top behind them */
+.bmpui-ui-titlebar .bmpui-label-metadata-title {
+  display: none !important;
+}
+.bmpui-ui-uicontainer .bmpui-ui-titlebar {
+  min-height: 90px;
+}
+
+/* UI v4 darkens the video by 50% while the controls show; the app already
+   dims behind its own buttons, so keep the video as it is */
+.bmpui-ui-uicontainer.bmpui-controls-shown .bmpui-ui-touch-control-overlay {
+  background-color: transparent !important;
+}
+
+/* ---------- Fullscreen ---------- */
+/* Seekbar raised 25px off the bottom edge (a bit lower than the main
+   player, which has icons under it; still under the app's Watch Now /
+   Resume button, lifted to 72px while the seekbar shows). Done with
+   padding so the bar's dark shade still reaches the bottom edge.
+   (0.5em is the player page's own bottom padding.) */
+.bmpui-ui-uicontainer.bmpui-fullscreen .bmpui-ui-controlbar {
+  padding-bottom: calc(max(0.5em, env(safe-area-inset-bottom)) + 25px) !important;
+  z-index: 10000 !important;
+}
+.bmpui-ui-uicontainer.bmpui-fullscreen .bmpui-ui-seekbar-label {
+  display: none !important;
+}
+
+/* ---------- Inline (not fullscreen): thin progress line only ---------- */
+.bmpui-ui-uicontainer:not(.bmpui-fullscreen),
+.bmpui-ui-uicontainer:not(.bmpui-fullscreen) * {
+  pointer-events: none !important;
+}
+.bmpui-ui-uicontainer:not(.bmpui-fullscreen) .bmpui-ui-titlebar,
+.bmpui-ui-uicontainer:not(.bmpui-fullscreen) .bmpui-ui-playbacktimelabel,
+.bmpui-ui-uicontainer:not(.bmpui-fullscreen) .bmpui-ui-hugeplaybacktogglebutton,
+.bmpui-ui-uicontainer:not(.bmpui-fullscreen) .bmpui-ui-touch-control-overlay,
+.bmpui-ui-uicontainer:not(.bmpui-fullscreen) .bmpui-seekbar-markers,
+.bmpui-ui-uicontainer:not(.bmpui-fullscreen) .bmpui-seekbar-playbackposition-marker,
+.bmpui-ui-uicontainer:not(.bmpui-fullscreen) .bmpui-ui-seekbar-label {
+  display: none !important;
+}
+/* Always visible (even while the controls are hidden), flush with the
+   bottom edge, full width, no background */
+.bmpui-ui-uicontainer:not(.bmpui-fullscreen) .bmpui-ui-controlbar,
+.bmpui-ui-uicontainer:not(.bmpui-fullscreen) .bmpui-ui-controlbar.bmpui-hidden {
+  background: none !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  margin: 0 !important;
+  opacity: 1 !important;
+  padding: 0 !important;
+  visibility: visible !important;
+  width: 100% !important;
+}
+.bmpui-ui-uicontainer:not(.bmpui-fullscreen) .bmpui-ui-controlbar .bmpui-container-wrapper,
+.bmpui-ui-uicontainer:not(.bmpui-fullscreen) .bmpui-controlbar-top {
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+.bmpui-ui-uicontainer:not(.bmpui-fullscreen) .bmpui-ui-controlbar .bmpui-container-wrapper > * {
+  margin: 0 !important;
+}
+.bmpui-ui-uicontainer:not(.bmpui-fullscreen) .bmpui-ui-seekbar {
+  display: block !important;
+  flex: 1 1 auto !important;
+  height: 3px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+}
+.bmpui-ui-uicontainer:not(.bmpui-fullscreen) .bmpui-ui-seekbar .bmpui-seekbar {
+  height: 3px !important;
+  width: 100% !important;
+}
+/* UI v4 puts the bars in a .bmpui-seekbar-bars wrapper (6px tall, -1.5px
+   margin) under a 5px top margin, which pushed the line below the view */
+.bmpui-ui-uicontainer:not(.bmpui-fullscreen) .bmpui-ui-seekbar .bmpui-seekbar {
+  margin: 0 !important;
+}
+.bmpui-ui-uicontainer:not(.bmpui-fullscreen) .bmpui-ui-seekbar .bmpui-seekbar .bmpui-seekbar-bars {
+  bottom: auto !important;
+  height: 3px !important;
+  margin: 0 !important;
+  top: 0 !important;
+}
+.bmpui-ui-uicontainer:not(.bmpui-fullscreen) .bmpui-ui-seekbar .bmpui-seekbar .bmpui-seekbar-bars > * {
+  bottom: auto !important;
+  height: 3px !important;
+  top: 0 !important;
+}

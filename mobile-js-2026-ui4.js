@@ -1,0 +1,98 @@
+/****************************************************************************
+ * Fliika additions for Bitmovin Player UI v4 (bitmovin-player-ui 4.25.0)
+ *
+ * mobile-js-2026-ui4.min.js = Bitmovin's stock bitmovinplayer-ui.min.js 4.25.0
+ * followed by this file. Nothing inside Bitmovin's bundle is edited, so a
+ * newer UI version only needs the stock file swapped.
+ *
+ * What it adds (same as the v3 mobile-js-2026 build):
+ *  1. Tells the app when the player controls show / hide, through the custom
+ *     message handler ("controlsSHow" / "controlsHide", spelling kept: the
+ *     app listens for these exact names). The app shows its own buttons with
+ *     the player's controls.
+ *  2. Clicks on the seekbar markers don't reach the seekbar (no seeking when
+ *     tapping a marker).
+ *  3. Viewport: no zooming in the player page.
+ ****************************************************************************/
+(function () {
+  var playerui = window.bitmovin && window.bitmovin.playerui;
+
+  function sendToApp(message) {
+    try {
+      var handler = window.bitmovin && window.bitmovin.customMessageHandler;
+      if (handler) handler.sendSynchronous(message);
+    } catch (e) {}
+  }
+
+  // 1. Controls shown / hidden -> app. In UI v4 these events live on the
+  // instance manager each UIContainer gets in configure() (the UIManager
+  // the factory returns has no onControlsShow), so hook configure itself,
+  // which is where the v3 build sent the same messages from.
+  var UIContainer = playerui && playerui.UIContainer;
+  if (UIContainer && UIContainer.prototype.configure) {
+    var configure = UIContainer.prototype.configure;
+    UIContainer.prototype.configure = function (player, uimanager) {
+      var result = configure.apply(this, arguments);
+      // A tap on Android also sends emulated mouse events. The first tap's
+      // "mouseenter" showed the controls, then its "click" on the touch
+      // overlay toggled them off again (shown and hidden within ~20ms).
+      // Touch screens have no hover: drop the mouse handlers and leave taps
+      // to the touch overlay (tap = show / hide).
+      try {
+        var container = this;
+        (container.userInteractionEvents || []).forEach(function (event) {
+          if (/^mouse/.test(event.name)) {
+            container.userInteractionEventSource.off(event.name, event.handler);
+          }
+        });
+      } catch (e) {}
+      try {
+        if (uimanager && !uimanager.__fliikaControlsHooked) {
+          uimanager.__fliikaControlsHooked = true;
+          uimanager.onControlsShow.subscribe(function () {
+            sendToApp('controlsSHow');
+          });
+          uimanager.onControlsHide.subscribe(function () {
+            sendToApp('controlsHide');
+          });
+        }
+      } catch (e) {
+        console.warn('Fliika: controls hook failed: ' + e);
+      }
+      return result;
+    };
+  } else {
+    console.warn('Fliika: playerui.UIContainer not found, controls hook off');
+  }
+
+  // 2. Seekbar markers: stop their clicks. The markers are created after this
+  // runs (the v3 build looked for them right away, found nothing and threw
+  // "Cannot read properties of null"), so attach once they appear.
+  function guardMarkers(element) {
+    if (!element || element.__fliikaGuarded) return;
+    element.__fliikaGuarded = true;
+    element.addEventListener('click', function (event) {
+      event.stopPropagation();
+    });
+  }
+  function guardAllMarkers() {
+    var list = document.querySelectorAll('.bmpui-seekbar-markers');
+    for (var i = 0; i < list.length; i++) guardMarkers(list[i]);
+  }
+  if (window.MutationObserver && document.documentElement) {
+    new MutationObserver(guardAllMarkers).observe(document.documentElement, {
+      childList: true,
+      subtree: true,
+    });
+  }
+  guardAllMarkers();
+
+  // 3. Viewport
+  if (document.head) {
+    var meta = document.createElement('meta');
+    meta.name = 'viewport';
+    meta.content =
+      'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no';
+    document.head.appendChild(meta);
+  }
+})();
