@@ -180,6 +180,45 @@
   }
   patchSeekbarBounds();
 
+  // 7. (v4) Scrubbing: tell the app when a swipe on the seekbar starts / ends
+  // ("seekStart" / "seekEnd") and mark the UI with .fliika-scrubbing, so the
+  // CSS fades everything but the seekbar. The end comes from the seekbar's
+  // onSeeked, with the finger lifting (touchend / touchcancel) as a backup.
+  var scrubbing = false;
+  var scrubContainers = [];
+  function setScrubbing(on) {
+    if (scrubbing === on) return;
+    scrubbing = on;
+    scrubContainers.forEach(function (c) {
+      try {
+        var el = c.getDomElement().get(0);
+        if (el) el.classList[on ? 'add' : 'remove']('fliika-scrubbing');
+      } catch (e) {}
+    });
+    sendToApp(on ? 'seekStart' : 'seekEnd');
+  }
+  ['touchend', 'touchcancel'].forEach(function (name) {
+    document.addEventListener(name, function () { setScrubbing(false); }, true);
+  });
+  var SeekBarScrub = playerui && playerui.SeekBar;
+  if (SeekBarScrub && SeekBarScrub.prototype.configure) {
+    var scrubPrev = SeekBarScrub.prototype.configure;
+    SeekBarScrub.prototype.configure = function (player, uimanager) {
+      var result = scrubPrev.apply(this, arguments);
+      try {
+        if (this.label) {
+          var ui = uimanager.getUI();
+          if (scrubContainers.indexOf(ui) < 0) scrubContainers.push(ui);
+          this.onSeek.subscribe(function () { setScrubbing(true); });
+          this.onSeeked.subscribe(function () { setScrubbing(false); });
+        }
+      } catch (e) {
+        console.warn('Fliika: scrub hook failed: ' + e);
+      }
+      return result;
+    };
+  }
+
   // 3. Viewport
   if (document.head) {
     var meta = document.createElement('meta');
