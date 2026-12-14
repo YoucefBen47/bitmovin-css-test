@@ -93,13 +93,11 @@ body {
 }
 
 /* v4: while swiping the seekbar (.fliika-scrubbing, set by the JS add-on)
-   everything but the seekbar fades; it comes back when the finger lifts. */
-.bmpui-ui-uicontainer .bmpui-ui-titlebar,
+   only the play and seek icons fade; it comes back when the finger lifts. */
 .bmpui-ui-uicontainer .bmpui-ui-hugeplaybacktogglebutton,
 .bmpui-ui-uicontainer .bmpui-ui-controlbar .bmpui-ui-quickseekbutton {
   transition: opacity 0.2s;
 }
-.bmpui-ui-uicontainer.fliika-scrubbing .bmpui-ui-titlebar,
 .bmpui-ui-uicontainer.fliika-scrubbing .bmpui-ui-hugeplaybacktogglebutton,
 .bmpui-ui-uicontainer.fliika-scrubbing .bmpui-ui-controlbar .bmpui-ui-quickseekbutton {
   opacity: 0 !important;
