@@ -81,11 +81,11 @@ body {
   display: none !important;
 }
 
-/* v3/v4: bigger seekbar preview thumbnail (7em -> 16em, ~126px -> ~288px) and
+/* v3/v4: bigger seekbar preview thumbnail (stock 7em (~126px)) and
    no side padding on the label, so the JS clamp (see mobile-js-2026-ui4-v4)
    keeps the thumbnail's edges inside the seekbar's width. */
 .bmpui-ui-seekbar-label .bmpui-seekbar-label-inner > .bmpui-container-wrapper .bmpui-seekbar-thumbnail {
-  width: 16em !important;
+  width: 7em !important;
 }
 .bmpui-ui-seekbar-label > .bmpui-container-wrapper {
   padding-left: 0 !important;
