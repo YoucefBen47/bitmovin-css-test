@@ -2626,7 +2626,7 @@ s .bmpui-ui-clickoverlay,
    of a margin, so the title bar layout (and the centered title) don't change */
 .bmpui-ui-uicontainer .bmpui-ui-titlebar .bmpui-ui-airplaytogglebutton {
   position: relative !important;
-  left: -120px !important; /* TEST: far from the cast button */
+  left: -48px !important;
 }
 
 /* v4: center the title on the full width of the title bar, not just the
@@ -2644,15 +2644,4 @@ s .bmpui-ui-clickoverlay,
   left: 0 !important;
   right: 0 !important;
   width: auto !important;
-}
-
-/* v4: the title now spans the whole title bar: never let it (or anything
-   inside it) take taps, and keep AirPlay above it */
-.bmpui-ui-titlebar .bmpui-label-metadata-title,
-.bmpui-ui-titlebar .bmpui-label-metadata-title * {
-  pointer-events: none !important;
-}
-.bmpui-ui-uicontainer .bmpui-ui-titlebar .bmpui-ui-airplaytogglebutton {
-  z-index: 2 !important;
-  pointer-events: auto !important;
 }
