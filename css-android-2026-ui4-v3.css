@@ -96,13 +96,11 @@ body {
    everything but the seekbar fades; it comes back when the finger lifts. */
 .bmpui-ui-uicontainer .bmpui-ui-titlebar,
 .bmpui-ui-uicontainer .bmpui-ui-hugeplaybacktogglebutton,
-.bmpui-ui-uicontainer .bmpui-ui-controlbar .bmpui-ui-playbacktimelabel,
 .bmpui-ui-uicontainer .bmpui-ui-controlbar .bmpui-ui-quickseekbutton {
   transition: opacity 0.2s;
 }
 .bmpui-ui-uicontainer.fliika-scrubbing .bmpui-ui-titlebar,
 .bmpui-ui-uicontainer.fliika-scrubbing .bmpui-ui-hugeplaybacktogglebutton,
-.bmpui-ui-uicontainer.fliika-scrubbing .bmpui-ui-controlbar .bmpui-ui-playbacktimelabel,
 .bmpui-ui-uicontainer.fliika-scrubbing .bmpui-ui-controlbar .bmpui-ui-quickseekbutton {
   opacity: 0 !important;
 }
